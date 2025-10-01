@@ -1,0 +1,457 @@
+<html>
+<head>
+	<title>toyon's toyhouse </title>
+	<div class="crt"></div>
+
+<style>
+  .crt::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% {
+  opacity: 0.27861;
+  }
+  5% {
+  opacity: 0.34769;
+  }
+  10% {
+  opacity: 0.23604;
+  }
+  15% {
+  opacity: 0.10626;
+  }
+  20% {
+  opacity: 0.18128;
+  }
+  25% {
+  opacity: 0.10626;
+  }
+  30% {
+  opacity: 0.18128;
+  }
+  35% {
+  opacity: 0.23604;
+  }
+}
+
+.crt::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+	:root {
+		--text: darkslategrey;
+		--border: #57bab8;
+		--accent: #57bab8;
+		--bg:#57bab8;
+		--gradientTop: #eff0dd;
+		--gradientBottom: #eff0dd;
+	}
+	header {
+		background-image: url(https://i.imgur.com/gZj6cSa.png);
+    background-size: cover;
+    background-position: center center;
+	}
+
+* { 
+	box-sizing: border-box;
+}
+@font-face {
+        font-family: 'nintendo';
+        src: url(https://dl.dropbox.com/s/8w4sembeqyz4rsq/Nintendo-DS-BIOS.ttf);
+    }
+    
+  p {
+  font-size:25px }
+  
+
+body {
+	padding: 10px;
+	font-family:'nintendo', sans-serif;
+	color: var(--text);
+	
+
+	/* page background pattern */
+ background-image: 
+    radial-gradient(rgb(82, 173, 172) 10%, transparent 14%),
+    radial-gradient(rgb(82, 173, 172) 10%, transparent 14%);
+  background-position: 0px 0px, 20px 20px;
+  background-size: 40px 40px;
+  background-color: rgb(243, 240, 221);
+}
+
+
+.container {
+	max-width: 80rem;
+	margin: 18px auto 10px auto;
+	border: 6px ridge var(--border);
+	outline: 3px solid var(--gradientTop);
+	outline-offset: 4px;
+	border-radius: 10px;
+	display: flex;
+	flex-wrap: wrap;
+	padding: 5px;
+	gap: 5px;
+
+
+	/* container background pattern */
+	background-color:#DCD8BF;
+}
+/* these control the column widths */
+.small { flex: 1 1 15%; }
+.large { flex: 1 1 82%; }
+.full { flex: 1 1 100%; }
+.half { flex: 1 1 35%; }
+
+}
+.small {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+}
+.half {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+}
+  
+
+.content {
+    border-width: 2px;
+          border-style: solid;
+          border-color: #57bab8;
+    width: auto;
+    background-color: #EDEEE8;
+    padding: 5px;
+    vertical-align: middle;
+    margin: 10px;
+    overflow: scroll;
+    font-size:1.1em;
+}
+
+.noscroll {
+    border-width: 2px;
+          border-style: solid;
+          border-color: #57bab8;
+    width: auto;
+    background-color: #EDEEE8;
+    padding: 10px;
+    vertical-align: middle;
+    margin: 10px;
+    top-margin: 2px;
+    font-size:1.1em;
+}
+.header2 {
+        width: 100%;
+        border-width: 2px;
+        border-color: #eff0dd;
+        border-radius: 3px;
+        background-image: linear-gradient(#eff0dd, #57bab8);
+        height: 30px;
+        font-size: 20px;
+        color: darkslategrey;
+        padding: 5px;
+        top-margin: -2px;
+        margin: 0 px;
+        text-align: center;
+        font-size: 1.2em;
+
+}
+
+.contentout {
+   border: 4px ridge;
+   border-color: #57bab8;
+   border-radius: 100px;
+   background-color:#e1f0d5;
+        background-size: 100px;
+        border-radius: 4px;
+        margin:10px;
+        padding: 0px;
+        display: block;
+        box-sizing: border-box;
+        width:550px;
+       display: block;
+       margin-left: auto;
+      margin-right: auto;
+    width: auto;
+  
+}
+
+header {
+	background-size: cover;
+	background-position: center;
+	width: 100%;
+	height: 120px; /* change banner height here*/
+	border: 2px ridge var(--border);
+	border-radius: 5px;
+	position: relative;
+}
+header span {
+	font-size: 5rem;
+	position: absolute;
+	bottom: 0;
+	right: 10px;
+	margin: 10px;
+	font-weight: bold;
+	text-shadow: 1px 1px var(--text),
+		-1px 1px var(--text),
+		1px -1px var(--accent),
+		-1px -1px var(--accent);
+	color: var(--gradientTop);
+}
+
+
+nav {
+	border: 2px ridge var(--border);
+	border-radius: 5px;
+	padding: 5px;
+	background: linear-gradient(var(--gradientTop),var(--gradientBottom));
+}
+nav div {
+	text-align: center;
+	font-size: 1.25rem;
+	margin: 5px 5px 10px 5px;
+}
+nav a {
+	display: block;
+	margin: 5px;
+	background: linear-gradient(to right,var(--bg),var(--gradientBottom));
+	border-radius: 5px;
+	padding: 2px 7px;
+	text-decoration: none;
+}
+nav a:link, nav a:visited { 
+	color: var(--text);
+}
+nav a:hover, nav a:focus {
+	background: linear-gradient(to right,var(--bg), var(--gradientBottom), var(--gradientTop));
+}
+
+/* optional button styling like in the preview */
+div.small > img {
+	display: block;
+	margin: 5px auto;
+	border:2px ridge var(--border);
+	border-radius: 5px;
+}
+
+
+section {
+	border: 2px ridge var(--border);
+	border-radius: 5px;
+	background: linear-gradient(var(--gradientTop),var(--gradientBottom));
+	padding: 5px;
+}
+
+
+footer {
+	text-align: center;
+	margin-bottom: 5vw;
+	font-size: 0.8rem;
+}
+footer a { 
+	text-decoration: none;
+}
+
+
+h1, h2, h3, h4, h5, h6, p  { 
+	margin: 10px;
+	line-height: 1.2;
+}
+h1 { 
+	font-size: 1.7rem;
+	letter-spacing: 2px;
+	font-weight: normal;
+	text-align: center;
+	border-bottom: 2px ridge var(--border);
+	padding-bottom: 5px;
+}
+h2 { 
+	font-size: 1.25rem;
+	font-weight: normal;
+	text-align: center;
+}
+h3 { 
+	font-size: 1.5rem;
+	font-weight: normal;
+	text-align: left;
+	padding: 25px;
+}
+h4 { 
+	font-size: 1rem;
+	color: var(--accent);
+	padding-left: 12px;
+}
+
+h5 { /*im sorry my shit is so messy -toyon */
+  font-size: 2rem;
+	font-weight: bold;
+	filter:drop-shadow(2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 -2px 0 white) drop-shadow(0px 1px 1px #6ee0ba) drop-shadow(0px 1px 1px #6ee0ba);
+	color: #3fa180;
+	text-align: left;
+	padding-left:5px;
+	padding-bottom: 1px;
+	border-bottom: 2px ridge var(--border);
+	padding-bottom: 5px;
+
+}
+
+/* prevents overflow on smaller screens */
+img { max-width: 100%; }
+pre { overflow-x: auto; }
+
+
+a:hover, a:focus {
+	font-style: italic;
+}
+a:visited {
+	color: var(--accent);
+}
+
+#statuscafe {
+    padding: .5em;
+    border-width: 2px;
+          border-style: solid;
+          border-color: #57bab8;
+    width: auto;
+    background-color: #EDEEE8;
+    padding: 5px;
+    vertical-align: middle;
+    margin: 10px;
+    font-size:1.1em;;
+}
+#statuscafe-username {
+    margin-bottom: .5em;
+font-size: 1.5rem;
+	font-weight: bold;
+	filter:drop-shadow(2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 -2px 0 white) drop-shadow(0px 1px 1px #6ee0ba) drop-shadow(0px 1px 1px #6ee0ba);
+	color: #3fa180;
+	text-align: left;
+	padding-left:5px;
+	padding-bottom: 1px;
+	padding-bottom: 5px;
+
+}
+#statuscafe-content {
+    margin: 0 1em 0.5em 1em;
+    font-size: 1.3rem;
+    
+}
+.fishbowl { /*why is this it's own thing??? idk. i'm too lazy to remove it.*/
+  display: flex;
+  justify-content:center;
+  margin: auto;
+  width: 50%;
+}
+</style>
+
+
+</head>
+
+
+<body>
+
+
+	<div class="container">
+
+		<header>
+			<span>toyon's toyhouse</span>
+		</header>
+		
+		<div class="small">
+			<nav>
+				<h1>navigation</h1>
+				<a href="https://toyon.neocities.org/blog">blog</a>
+				<a href="https://open.spotify.com/user/hollyharrison098?si=bbf5c73dfec8433e">spotify</a>
+				<a href="https://discord.com/users/491049147521171471"> discord... </a>
+				<a>tba</a>
+				<a>tba</a>
+				<a>tba</a>
+				<a>tba</a>
+				<a>tba</a>
+				<a>tba</a>
+				<a>tba</a>
+				<img style="margin:10px;" src="https://pixelsafari.neocities.org/dividers/cloverstring.gif">
+			</nav>
+			<!-- optional spot for styled button outside the navigation box -->
+			<img src="https://i.pinimg.com/736x/80/88/df/8088df1a0da14166c608e6a162498702.jpg" alt="Dog wearing sunglasses next to a cup.">
+		
+		<section class="small">
+			<marquee behavior="linear infinite;" direction="left">
+      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/fca65771-ec94-4493-9c8b-babe967c0320/d5cvo95-f0f1aa11-f69b-4dfd-8824-f561d50c37dd.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9mY2E2NTc3MS1lYzk0LTQ0OTMtOWM4Yi1iYWJlOTY3YzAzMjAvZDVjdm85NS1mMGYxYWExMS1mNjliLTRkZmQtODgyNC1mNTYxZDUwYzM3ZGQuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0._Eh65Dv5xfsPb9FbwBgtUvGjK4MWX2F65gOKdpiTovA" width="120" height="60" alt="Natural" />
+      <img src="https://64.media.tumblr.com/ce574369e384f6718644a99744043c79/acf30207513d4a6d-9d/s100x200/b29d11c4144e488582376b820e962f6c46c049d2.gifv" width="120" height="60" alt="Natural" />
+      <img src="https://64.media.tumblr.com/6d06b13e0573facec67d34ec702d070c/f943d9890bee0f57-36/s100x200/47097ea885c73a2d7b0559456e9fd57402a6433a.jpg" width="120" height="60" alt="Natural" />
+      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/361b7274-ec49-438a-90d7-a5e6a48e7dcb/devk3m0-4f69c82b-33d1-4e86-87ba-436986b50cbd.png/v1/fill/w_99,h_56,q_80,strp/guilty_gear_strive_milla_stamp_by_chaos_husband_devk3m0-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTYiLCJwYXRoIjoiXC9mXC8zNjFiNzI3NC1lYzQ5LTQzOGEtOTBkNy1hNWU2YTQ4ZTdkY2JcL2RldmszbTAtNGY2OWM4MmItMzNkMS00ZTg2LTg3YmEtNDM2OTg2YjUwY2JkLnBuZyIsIndpZHRoIjoiPD05OSJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.Z2VlxFnasIdsUZZwxoaXBRPWoBj2ZSfxub5aAUZut9U" width="120" height="60" alt="Natural" />
+      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/361b7274-ec49-438a-90d7-a5e6a48e7dcb/dfzmjwp-cde73a98-045d-40f3-aa1b-9e63d5d65d9f.png/v1/fill/w_99,h_56,q_80,strp/guilty_gear_strive_asuka_stamp_by_chaos_husband_dfzmjwp-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTYiLCJwYXRoIjoiXC9mXC8zNjFiNzI3NC1lYzQ5LTQzOGEtOTBkNy1hNWU2YTQ4ZTdkY2JcL2Rmem1qd3AtY2RlNzNhOTgtMDQ1ZC00MGYzLWFhMWItOWU2M2Q1ZDY1ZDlmLnBuZyIsIndpZHRoIjoiPD05OSJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.twFIlz3ZQHSrAEJNV8f-VEK5KEFxv6xIjaHgRFmQazc" width="120" height="60" alt="Natural" />
+      <img src="https://64.media.tumblr.com/6529a2b58fe2bcf46cc9540f4578b9be/ec8f693b87536b40-be/s100x200/01f041d353a78ad6d2d6b01e9e7b982d3e58c939.pnj" width="120" height="60" alt="Natural" />
+      <img src="https://64.media.tumblr.com/43a8df32ad36a5eba98f44f4763fdb58/ec8f693b87536b40-a2/s100x200/2eff3ed3c007fd7760288930f9f900362df5c960.pnj" width="120" height="60" alt="Natural" />
+      <img src="https://64.media.tumblr.com/cf7afc875178a62853e0ee6847577fb3/0455fac414385656-ff/s100x200/f30f015d3a5ea6b1b70afca8b13f9af1c75abe91.gifv" width="120" height="60" alt="Natural" />
+      <img src="https://64.media.tumblr.com/d897b8473a679cda648e985c216b9ba1/d3d6d51a617d34c6-1c/s100x200/a1be87efe87262141bb8acba368e27d03006e06e.pnj" width="120" height="60" alt="Natural" />
+      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/050c3e0c-1f5d-4f41-9c4b-a28246506d9d/dg1zbnc-5f669429-3bf3-45be-8acb-87261e1ea449.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzA1MGMzZTBjLTFmNWQtNGY0MS05YzRiLWEyODI0NjUwNmQ5ZFwvZGcxemJuYy01ZjY2OTQyOS0zYmYzLTQ1YmUtOGFjYi04NzI2MWUxZWE0NDkucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.oMEp9czI2tDvEl0v9wt9HBPNAwFEXuknY6aRJRfvfc0" width="120" height="60" alt="Natural" />
+    </marquee>
+		</section>
+		</div>
+		
+		<section class="half">
+			<h1>welcome to my homepage!</h1>
+		<div class=contentout>
+		<div class="header2"> about me! </div>
+		<div style="height:250px;" class=content> <h5> intro </h5> <p> hi! my name is toyon. feel free to look around! i'll post about nature, art, games, and books. if you want to chat about something you find neat here, you can find me most places under the username toyon (or at least something adjacent, i'll link!) </p> <h5> random info </h5> <p> <b> location: </b> earth? <br> <b> star sign: </b> sagittarius <br> <b> chinese zodiac: </b> pig <br> <b> mbti: </b> INFP-T <br> <b> favorite food: </b> fried rice, pizza, curry <br> <b> favorite characters: </b> millia rage, asuka r. kruetz, meta knight </p></div>
+		</div>
+		<div class=contentout>
+		<div class="header2"> stuff i enjoy </div>
+		<img src="https://67.media.tumblr.com/2615be0420a7e2bdbe19aa12c7d6a6a9/tumblr_inline_nel6c6FN851s9u1sy.gif" style="float: right; width: 120px; margin-top: 70px; margin-left:10px;">
+		<div style="height:200px;" class=content height=50px> 
+		  <h5> video games </h5> 
+		  <p> guilty gear strive, style savvy: trendsetters, tomodachi life, animal crossing (new leaf + new horizons), portal 2, sam and max </p>
+		  <h5> books + comics + shows </h5> 
+		  <p> the catcher in the rye, moby dick, convenience store woman, maus, the picture of dorian gray, scott pilgrim, hetalia <p>
+		  <h5> music </h5> 
+		  <p> caparezza, pinkpantheress, the clash, the sundays, the talking heads, kate bush </p>
+		  </div>
+		</div>
+		</section>
+				
+		<section class="small">
+			<h1>status</h1>
+			<p style="font-size:25px">
+			  <b> mood: </b> bored (school :/) <br>
+			  <b> craving: </b> sesame sticks <br>
+			  <b> listening:  </b> h.p.s.j. by mihimaru GT <br>
+			  <b> reading:  </b> dracula by bram stoker <br> 
+		
+			</p>
+		 <div class="fishbowl">	<img src="https://media.tenor.com/n5Yon3OMgYMAAAAj/fish-bowl-fish.gif" class=center; width=50px;> </div>
+		 <h1> on my mind </h1>
+     <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div></div><script src="https://status.cafe/current-status.js?name=toyon" defer></script>		 
+     <h1> fun stuff </h1> 
+     <a class="fishbowl" href="https://tamanotchi.world/3382c"><img src="https://tamanotchi.world/i/3382" alt="It's tamaNOTchi! Click to feed!"></a>
+		</section>
+	</div>
+	
+		<marquee behavior="scroll" direction="right"> <img src="https://media.tenor.com/9q-ONROggIIAAAAi/touhou-marisa-kirisame.gif" height=40px width=70px> </marquee>
+
+
+</body>
+</html>
